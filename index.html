@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nyeri National Polytechnic - Unified Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nnp: {
+                            green: '#107F43',      // Official NNP Academic Green
+                            greenDark: '#0B592E',  // Deeper shade for headers
+                            yellow: '#F1C40F',     // Official NNP Golden Yellow
+                            yellowLight: '#FEF9E7',// Soft background accent yellow
+                            dark: '#1B2631',       // High-contrast slate
+                            light: '#F4F6F7'       // Page background neutral gray
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f6f7;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #107F43;
+        }
+
+        /* Print formatting optimization */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-transcript, #printable-transcript *,
+            #printable-activation, #printable-activation * {
+                visibility: visible;
+            }
+            .no-print, #quick-role-sandbox, #ai-helpdesk-panel, #quick-fill-tab-panel, #reference-drawer {
+                display: none !important;
+            }
+            .print-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                display: block !important;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 relative overflow-x-hidden">
+
+    <!-- REAL INSTITUTIONAL BRAND HEADER -->
+    <header class="bg-nnp-greenDark text-white shadow-xl border-b-4 border-nnp-yellow no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <!-- Crest Identity Section -->
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <div class="bg-white p-2 rounded-full shadow-md flex items-center justify-center w-14 h-14 shrink-0 mx-auto">
+                    <!-- SVG Emblem inspired by NNP branding -->
+                    <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,5 90,30 90,75 50,95 10,75 10,30" fill="#107F43"/>
+                        <polygon points="50,11 82,33 82,70 50,86 18,70 18,33" fill="#F1C40F"/>
+                        <path d="M50,22 L72,40 L60,40 L60,65 L40,65 L40,40 L28,40 Z" fill="#107F43"/>
+                        <circle cx="50" cy="50" r="10" fill="white"/>
+                        <path d="M45,50 L55,50" stroke="#107F43" stroke-width="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight flex flex-col">
+                        THE NYERI NATIONAL POLYTECHNIC
+                        <span class="text-nnp-yellow text-xs sm:text-sm font-semibold uppercase tracking-widest italic mt-0.5">
+                            Excel in Skills & Technology
+                        </span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Authentic Institutional Contacts -->
+            <div class="flex flex-wrap justify-center md:justify-end items-center gap-x-6 gap-y-1 text-xs text-slate-100">
+                <span class="flex items-center gap-1.5 hover:text-nnp-yellow transition">
+                    <span class="material-icons text-nnp-yellow text-sm">phone</span>
+                    +254 724 477 942
+                </span>
+                <span class="flex items-center gap-1.5 hover:text-nnp-yellow transition">
+                    <span class="material-icons text-nnp-yellow text-sm">email</span>
+                    info@thenyeripoly.ac.ke
+                </span>
+                <span class="flex items-center gap-1.5 hover:text-nnp-yellow transition">
+                    <span class="material-icons text-nnp-yellow text-sm">place</span>
+                    Mumbi Road, Nyeri, Kenya
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- TOAST NOTIFICATIONS PORTAL -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-y-[-120px] opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="flex items-center gap-3 bg-slate-900 text-white px-5 py-4 rounded-xl shadow-2xl border-l-4 border-nnp-yellow min-w-[300px]">
+            <span id="toast-icon" class="material-icons text-nnp-yellow">info</span>
+            <span id="toast-message" class="text-xs font-semibold">Message banner</span>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE FLOATING REFERENCE DRAWER (For Sandbox testing based on 49997.jpg) -->
+    <div id="reference-drawer" class="fixed top-0 right-0 h-full w-80 bg-slate-900 text-slate-100 shadow-2xl z-40 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col no-print">
+        <!-- Drawer Header -->
+        <div class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-nnp-yellow flex items-center gap-1.5">
+                <span class="material-icons text-sm animate-spin">science</span>
+                Roster Guidelines (49997.jpg)
+            </h3>
+            <button onclick="toggleReferenceDrawer()" class="text-slate-400 hover:text-white">
+                <span class="material-icons">chevron_right</span>
+            </button>
+        </div>
+        
+        <!-- Drawer Body -->
+        <div class="p-4 flex-grow overflow-y-auto space-y-4 text-xs">
+            <p class="text-slate-400 text-[11px] leading-relaxed">
+                Click any profile card below to instantly **Auto-Fill** and test that persona's specific workflow:
+            </p>
+
+            <!-- Student section in Drawer -->
+            <div>
+                <span class="text-[10px] uppercase font-bold text-nnp-yellow tracking-widest block mb-2">Verified Students</span>
+                <div class="space-y-2">
+                    <div onclick="autoFillStudent('10001', 'Brian Ochieng')" class="p-2.5 bg-slate-800 hover:bg-slate-700/80 rounded-lg border border-slate-700 cursor-pointer transition">
+                        <div class="flex justify-between font-bold">
+                            <span>Brian Ochieng</span>
+                            <span class="text-emerald-400 font-mono">KES 5,000</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1">ADM: 10001 (ICT Department)</div>
+                    </div>
+                    <div onclick="autoFillStudent('10002', 'Mary Wambui')" class="p-2.5 bg-slate-800 hover:bg-slate-700/80 rounded-lg border border-slate-700 cursor-pointer transition">
+                        <div class="flex justify-between font-bold">
+                            <span>Mary Wambui</span>
+                            <span class="text-amber-400 font-mono">KES 15,000</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1">ADM: 10002 (ICT Department)</div>
+                    </div>
+                    <div onclick="autoFillStudent('10003', 'David Kimani')" class="p-2.5 bg-slate-800 hover:bg-slate-700/80 rounded-lg border border-slate-700 cursor-pointer transition">
+                        <div class="flex justify-between font-bold">
+                            <span>David Kimani</span>
+                            <span class="text-emerald-400 font-mono">KES 0</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1">ADM: 10003 (EEE Department)</div>
+                    </div>
+                    <div onclick="autoFillStudent('10004', 'Jane Nyambura')" class="p-2.5 bg-slate-800 hover:bg-slate-700/80 rounded-lg border border-slate-700 cursor-pointer transition">
+                        <div class="flex justify-between font-bold">
+                            <span>Jane Nyambura</span>
+                            <span class="text-emerald-400 font-mono">KES 8,500</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1">ADM: 10004 (ICT Department)</div>
+                    </div>
+                    <div onclick="autoFillStudent('10005', 'Kevin Mutua')" class="p-2.5 bg-slate-800 hover:bg-slate-700/80 rounded-lg border border-slate-700 cursor-pointer transition">
+                        <div class="flex justify-between font-bold">
+                            <span>Kevin Mutua</span>
+                            <span class="text-amber-400 font-mono">KES 25,000</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1">ADM: 10005 (EEE Department)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff section in Drawer -->
+            <div class="pt-2">
+                <span class="text-[10px] uppercase font-bold text-nnp-yellow tracking-widest block mb-2">Verified Staff Desk</span>
+                <div class="grid grid-cols-1 gap-1.5 font-mono text-[11px]">
+                    <div onclick="autoFillStaff('admin', 'admin123')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg cursor-pointer">
+                        <div class="font-bold text-slate-200">Admin Account</div>
+                        <div class="text-[10px] text-slate-400">admin / admin123</div>
+                    </div>
+                    <div onclick="autoFillStaff('hod.ict', 'hod123')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg cursor-pointer">
+                        <div class="font-bold text-slate-200">HOD ICT Desk</div>
+                        <div class="text-[10px] text-slate-400">hod.ict / hod123</div>
+                    </div>
+                    <div onclick="autoFillStaff('hod.eee', 'hod123')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg cursor-pointer">
+                        <div class="font-bold text-slate-200">HOD EEE Desk</div>
+                        <div class="text-[10px] text-slate-400">hod.eee / hod123</div>
+                    </div>
+                    <div onclick="autoFillStaff('lecturer1', 'lect123')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg cursor-pointer">
+                        <div class="font-bold text-slate-200">Lecturer Desk</div>
+                        <div class="text-[10px] text-slate-400">lecturer1 / lect123</div>
+                    </div>
+                    <div onclick="autoFillStaff('finance1', 'fin123')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg cursor-pointer">
+                        <div class="font-bold text-slate-200">Finance Desk</div>
+                        <div class="text-[10px] text-slate-400">finance1 / fin123</div>
+                    </div>
+                    <div onclick="autoFillStaff('registrar', 'reg123')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg cursor-pointer">
+                        <div class="font-bold text-slate-200">Registrar Office</div>
+                        <div class="text-[10px] text-slate-400">registrar / reg123</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL APPLICATION BODY -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-6">
+
+        <!-- PROFESSIONAL PORTAL ENTRY GATEWAY (HOME PAGE) -->
+        <div id="login-section" class="max-w-6xl w-full mx-auto my-4 transition-all duration-300 no-print space-y-8">
+            
+            <!-- Professional Hero Banner Block -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-nnp-yellowLight/40 to-transparent pointer-events-none"></div>
+                <div class="space-y-2 max-w-2xl text-center md:text-left">
+                    <span class="bg-nnp-yellow/20 text-nnp-greenDark text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full border border-nnp-yellow">
+                        Academic Year 2026/2027
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Unified Academic Clearance & Registration System
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed">
+                        Welcome to the official administration portal of The Nyeri National Polytechnic. Ensure all clearances are processed chronologically across Department HOD desks and Institutional Treasury desks to activate academic terms.
+                    </p>
+                </div>
+                <!-- Floating references launcher button -->
+                <button onclick="toggleReferenceDrawer()" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 text-nnp-yellow font-extrabold text-xs rounded-xl shadow-md transition flex items-center gap-2 shrink-0">
+                    <span class="material-icons animate-pulse text-sm">science</span>
+                    Open 49997.jpg Accounts
+                </button>
+            </div>
+
+            <!-- DUAL PORTAL DIVISION CARD -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- STUDENT GATEWAY ENTRY CARD -->
+                <div class="bg-white rounded-2xl shadow-xl border-t-8 border-nnp-green overflow-hidden flex flex-col justify-between">
+                    <div class="p-8 space-y-6">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <span class="material-icons text-nnp-green text-3xl">school</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Student Portal Entry</h3>
+                                <p class="text-[11px] text-slate-500 font-medium">Verify credentials & active clearance status</p>
+                            </div>
+                        </div>
+
+                        <form id="student-login-form" class="space-y-5" onsubmit="handleStudentLogin(event)">
+                            <div>
+                                <label for="student-adm" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">5-Digit Admission Number</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-icons text-slate-400 text-sm">badge</span>
+                                    </div>
+                                    <input type="text" id="student-adm" maxlength="5" pattern="\d{5}" required
+                                        class="block w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-nnp-green focus:border-nnp-green text-sm uppercase font-bold text-slate-900 tracking-widest" 
+                                        placeholder="e.g. 10001">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="student-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Full Official Name</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-icons text-slate-400 text-sm">person</span>
+                                    </div>
+                                    <input type="text" id="student-name" required
+                                        class="block w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-nnp-green focus:border-nnp-green text-xs font-medium text-slate-900" 
+                                        placeholder="e.g. Brian Ochieng">
+                                </div>
+                            </div>
+
+                            <button type="submit" 
+                                class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-xs font-bold text-white bg-nnp-green hover:bg-nnp-greenDark transition duration-200">
+                                <span>Student Dashboard Entrance</span>
+                                <span class="material-icons text-sm">arrow_forward</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 flex items-center gap-3 text-slate-500 text-[11px]">
+                        <span class="material-icons text-slate-400">info</span>
+                        <span>Official 5-digit credentials are mandated by the Academic Registry department.</span>
+                    </div>
+                </div>
+
+                <!-- STAFF & OFFICE ADMINISTRATIVE ENTRY CARD -->
+                <div class="bg-white rounded-2xl shadow-xl border-t-8 border-slate-700 overflow-hidden flex flex-col justify-between">
+                    <div class="p-8 space-y-6">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <span class="material-icons text-slate-600 text-3xl">admin_panel_settings</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Staff Office Portal</h3>
+                                <p class="text-[11px] text-slate-500 font-medium">Clearance Desks, Registrar, & Finance logs</p>
+                            </div>
+                        </div>
+
+                        <form id="staff-login-form" class="space-y-5" onsubmit="handleStaffLogin(event)">
+                            <div>
+                                <label for="staff-username" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Staff Account ID</label>
+                                <div class="mt-1 relative rounded-md">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-icons text-slate-400 text-sm">lock</span>
+                                    </div>
+                                    <input type="text" id="staff-username" required
+                                        class="block w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 text-xs text-slate-900 font-bold"
+                                        placeholder="e.g. finance1">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="staff-password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Portal Security Key</label>
+                                <div class="mt-1 relative rounded-md">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-icons text-slate-400 text-sm">vpn_key</span>
+                                    </div>
+                                    <input type="password" id="staff-password" required
+                                        class="block w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 text-xs text-slate-900"
+                                        placeholder="••••••••">
+                                </div>
+                            </div>
+
+                            <button type="submit" 
+                                class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-xs font-bold text-white bg-slate-800 hover:bg-slate-950 transition duration-200">
+                                <span>Administration Entrance</span>
+                                <span class="material-icons text-sm">admin_panel_settings</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 flex items-center gap-3 text-slate-500 text-[11px]">
+                        <span class="material-icons text-slate-400">shield</span>
+                        <span>Secure SSL session tracking acts on all verified NNP security rosters.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CORE MULTI-ROLE CONTAINER -->
+        <div id="portal-dashboard" class="hidden space-y-6 transition-all duration-500 no-print">
+            
+            <!-- PROFILE DISPLAY HEADER STRIP -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-nnp-green/10 p-3 rounded-xl border border-nnp-yellow text-nnp-green flex items-center justify-center shrink-0">
+                        <span class="material-icons text-3xl" id="profile-icon">account_circle</span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-lg font-bold text-slate-900" id="profile-display-name">Loading Profile...</h3>
+                            <span class="bg-nnp-yellow text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider" id="profile-role-tag">Student</span>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="profile-meta-line">Loading Admission Code...</p>
+                        <p class="text-xs text-slate-400 mt-0.5" id="profile-department-line">Department of Computing</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 w-full md:w-auto self-stretch md:self-auto justify-end">
+                    <button onclick="logout()" class="px-4 py-2 border border-slate-200 hover:border-red-200 text-slate-500 hover:text-red-600 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-50 hover:bg-red-50">
+                        <span class="material-icons text-sm">logout</span>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- DYNAMIC DASHBOARD WORKSPACES -->
+            <!-- 1. STUDENT VIEW PORTAL -->
+            <div id="student-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Academic Stepper Progress Bar (Col-4) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <h4 class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-4">Activation Clearance Steps</h4>
+                        <div class="space-y-3">
+                            <!-- Stepper Link 1 -->
+                            <div id="st-step-1" class="flex items-center gap-3 p-3 rounded-xl border-2 border-nnp-green bg-nnp-green/5 text-nnp-green transition">
+                                <div class="w-7 h-7 rounded-full bg-nnp-green text-white flex items-center justify-center text-xs font-bold shrink-0" id="st-step-num-1">1</div>
+                                <div class="flex-grow min-w-0">
+                                    <p class="text-xs font-bold uppercase tracking-wide">Transcript Slip</p>
+                                    <p class="text-[10px] text-slate-600 truncate">Download lecturers' grades</p>
+                                </div>
+                                <span class="material-icons text-xs hidden text-emerald-600" id="st-step-check-1">check_circle</span>
+                            </div>
+
+                            <!-- Stepper Link 2 -->
+                            <div id="st-step-2" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 transition">
+                                <div class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0" id="st-step-num-2">2</div>
+                                <div class="flex-grow min-w-0">
+                                    <p class="text-xs font-bold uppercase tracking-wide">HOD Endorsement</p>
+                                    <p class="text-[10px] text-slate-400 truncate">Review departmental slip</p>
+                                </div>
+                                <span class="material-icons text-xs hidden text-emerald-600" id="st-step-check-2">check_circle</span>
+                            </div>
+
+                            <!-- Stepper Link 3 -->
+                            <div id="st-step-3" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 transition">
+                                <div class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0" id="st-step-num-3">3</div>
+                                <div class="flex-grow min-w-0">
+                                    <p class="text-xs font-bold uppercase tracking-wide">Fee Ledger Slip</p>
+                                    <p class="text-[10px] text-slate-400 truncate">Pay bank/Mpesa & clear</p>
+                                </div>
+                                <span class="material-icons text-xs hidden text-emerald-600" id="st-step-check-3">check_circle</span>
+                            </div>
+
+                            <!-- Stepper Link 4 -->
+                            <div id="st-step-4" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 transition">
+                                <div class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0" id="st-step-num-4">4</div>
+                                <div class="flex-grow min-w-0">
+                                    <p class="text-xs font-bold uppercase tracking-wide">Active Portal Slip</p>
+                                    <p class="text-[10px] text-slate-400 truncate">Download official NNP card</p>
+                                </div>
+                                <span class="material-icons text-xs hidden text-emerald-600" id="st-step-check-4">check_circle</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informational Box -->
+                    <div class="bg-slate-900 text-slate-300 rounded-2xl p-5 shadow-sm border border-slate-800 space-y-2">
+                        <div class="flex items-center gap-1.5 text-nnp-yellow">
+                            <span class="material-icons text-sm">verified_user</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">NP-Registration Guideline</span>
+                        </div>
+                        <p class="text-[11px] leading-relaxed text-slate-300">
+                            Academic competence must be cleared by your respective Head of Department (HOD). Under paid finance guidelines, students are permitted a maximum outstanding balance of <strong class="text-nnp-yellow font-extrabold">KSh 10,000</strong> to allow portal activation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step Operations Box (Col-8) -->
+                <div class="lg:col-span-8 space-y-6">
+                    
+                    <!-- STEP 1 PANEL: DOWNLOAD LECTURER SLIPS -->
+                    <div id="st-panel-1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-bold text-nnp-green flex items-center gap-2">
+                                <span class="material-icons">download</span>
+                                Step 1: Download Pre-Loaded Result Slip
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">Your lecturers have completed grading the previous module units. Download your official result slip to submit for HOD review.</p>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-icons text-3xl text-slate-400">description</span>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800" id="st-results-filename">Official_Modular_Transcript.pdf</p>
+                                    <p class="text-[10px] text-slate-500">Includes evaluated department metrics</p>
+                                </div>
+                            </div>
+                            <button onclick="downloadResultSlip()" class="px-4 py-2 bg-nnp-green hover:bg-nnp-greenDark text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow transition">
+                                <span class="material-icons text-sm">print</span>
+                                View & Print Slip
+                            </button>
+                        </div>
+
+                        <div id="slip-download-success-marker" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                            <span class="material-icons text-emerald-600">check_circle</span>
+                            <div class="text-xs">
+                                <p class="font-bold text-emerald-800">Transcript Download Complete!</p>
+                                <p class="text-emerald-700 mt-0.5">Please proceed to upload this slip in the section below to initiate the HOD Academic Clearance workflow.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button id="btn-st-goto-step2" disabled onclick="toggleStudentPanel(2)" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition">
+                                <span>Proceed to Academic Clearance</span>
+                                <span class="material-icons text-sm">upload</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2 PANEL: UPLOAD AND REVIEW HOD CLEARANCE -->
+                    <div id="st-panel-2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-bold text-nnp-green flex items-center gap-2">
+                                <span class="material-icons">upload_file</span>
+                                Step 2: Submit Results to HOD Clearance Desk
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">Upload the result slip downloaded from Step 1. Your department HOD will review and clear your competence status.</p>
+                        </div>
+
+                        <!-- Upload Area -->
+                        <div id="hod-upload-box" class="border-2 border-dashed border-slate-200 hover:border-nnp-green rounded-xl p-6 text-center bg-slate-50 cursor-pointer transition relative" onclick="triggerFileUpload('student-transcript-file')">
+                            <input type="file" id="student-transcript-file" class="hidden" accept=".pdf,image/*" onchange="uploadTranscriptFile(event)">
+                            <div id="st-upload-placeholder" class="space-y-2">
+                                <span class="material-icons text-slate-400 text-3xl">cloud_upload</span>
+                                <p class="text-xs font-bold text-slate-700">Attach and submit your downloaded result slip</p>
+                                <p class="text-[10px] text-slate-400">Click to select files or drag slip here</p>
+                            </div>
+
+                            <div id="st-upload-progress" class="hidden space-y-2 py-3">
+                                <div class="flex justify-between items-center text-[10px] font-bold text-slate-600 max-w-xs mx-auto">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-icons text-xs animate-spin text-nnp-green">sync</span>
+                                        Uploading transcript...
+                                    </span>
+                                    <span id="st-progress-percent">0%</span>
+                                </div>
+                                <div class="w-full max-w-xs bg-slate-200 rounded-full h-1.5 mx-auto overflow-hidden">
+                                    <div id="st-progress-bar" class="bg-nnp-green h-full w-0 transition-all duration-150"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Current Submission Status Banner -->
+                        <div id="hod-review-feedback-banner" class="hidden p-4 rounded-xl border space-y-2">
+                            <div class="flex items-center justify-between">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">HOD Review Status</p>
+                                <span id="hod-status-badge" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase">Awaiting Submission</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-xs pt-1">
+                                <span id="hod-feedback-icon" class="material-icons text-slate-500 text-lg">hourglass_empty</span>
+                                <div>
+                                    <p id="hod-feedback-title" class="font-bold">Pending Action</p>
+                                    <p id="hod-feedback-desc" class="text-[11px] text-slate-600 mt-0.5">Submit your downloaded slip to allow HOD appraisal.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stepper back and forward actions -->
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+                            <button onclick="toggleStudentPanel(1)" class="px-4 py-2 border border-slate-200 hover:border-slate-300 text-slate-600 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                                <span class="material-icons text-sm">arrow_back</span>
+                                Back
+                            </button>
+                            <button id="btn-st-goto-step3" disabled onclick="toggleStudentPanel(3)" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition">
+                                <span>Proceed to Finance Clearance</span>
+                                <span class="material-icons text-sm">account_balance_wallet</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 PANEL: UPLOAD AND REVIEW FINANCIAL LEDGERS -->
+                    <div id="st-panel-3" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-bold text-nnp-green flex items-center gap-2">
+                                <span class="material-icons">account_balance_wallet</span>
+                                Step 3: Finance Clearance Ledger Desks
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">Upload banking deposit slips or official M-Pesa receipt strings to adjust your KSh fee structure balance.</p>
+                        </div>
+
+                        <!-- Current Outstanding Ledger Details -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Modular Invoiced Charge</p>
+                                <p id="lbl-ledger-invoiced" class="text-lg font-extrabold text-slate-800 mt-1">KSh 30,000</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Amount Paid Status</p>
+                                <p id="lbl-ledger-paid" class="text-lg font-extrabold text-emerald-600 mt-1">KSh 15,000</p>
+                            </div>
+                            <div id="ledger-balance-box" class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-center">
+                                <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider">Outstanding Balance</p>
+                                <p id="lbl-ledger-balance" class="text-lg font-extrabold text-amber-600 mt-1">KSh 15,000</p>
+                            </div>
+                        </div>
+
+                        <!-- Allowed Threshold Status Strip -->
+                        <div id="fee-threshold-feedback-strip" class="p-4 rounded-xl border text-xs flex items-start gap-2.5">
+                            <!-- Populated in JS dynamically -->
+                        </div>
+
+                        <!-- Slips or Receipts Upload Area -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-4">
+                            <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wide">Submit Proof of Fee Payment</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 uppercase">Payment Method</label>
+                                    <select id="receipt-type" class="mt-1 block w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-1 focus:ring-nnp-green text-slate-800 bg-white">
+                                        <option value="Bank Slip">Bank Deposit Slip</option>
+                                        <option value="M-Pesa">M-Pesa Receipt Confirmation</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 uppercase">Ref Code / Serial</label>
+                                    <input type="text" id="receipt-ref" value="NNP-MPESA-84291K" class="mt-1 block w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:ring-1 focus:ring-nnp-green">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase">Amount Paid (KSh)</label>
+                                <input type="number" id="receipt-amount" value="10000" class="mt-1 block w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-extrabold text-slate-800 focus:ring-1 focus:ring-nnp-green">
+                            </div>
+
+                            <div class="border-2 border-dashed border-slate-200 hover:border-nnp-green rounded-xl p-4 bg-white text-center cursor-pointer transition relative" onclick="triggerFileUpload('student-receipt-file')">
+                                <input type="file" id="student-receipt-file" class="hidden" accept="image/*,.pdf" onchange="uploadReceiptFile(event)">
+                                <div id="st-receipt-placeholder" class="space-y-1">
+                                    <span class="material-icons text-slate-400 text-2xl">receipt_long</span>
+                                    <p class="text-xs font-bold text-slate-700">Attach bank statement / M-Pesa screenshot</p>
+                                    <p class="text-[9px] text-slate-400">Supported formats: JPEG, PNG, PDF</p>
+                                </div>
+                                <div id="st-receipt-progress" class="hidden space-y-2 py-2">
+                                    <div class="flex justify-between items-center text-[10px] font-bold text-slate-600 max-w-xs mx-auto">
+                                        <span>Reconciling transaction with registry...</span>
+                                        <span id="st-receipt-progress-pct">0%</span>
+                                    </div>
+                                    <div class="w-full max-w-xs bg-slate-200 rounded-full h-1 mx-auto overflow-hidden">
+                                        <div id="st-receipt-progress-bar" class="bg-nnp-green h-full w-0 transition-all duration-150"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stepper back and forward actions -->
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+                            <button onclick="toggleStudentPanel(2)" class="px-4 py-2 border border-slate-200 hover:border-slate-300 text-slate-600 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                                <span class="material-icons text-sm">arrow_back</span>
+                                Back
+                            </button>
+                            <button id="btn-st-goto-step4" disabled onclick="toggleStudentPanel(4)" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition">
+                                <span>Go to Portal Activation Card</span>
+                                <span class="material-icons text-sm">vpn_key</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4 PANEL: VIEW PRINTABLE ACTIVATION CARD -->
+                    <div id="st-panel-4" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-bold text-nnp-green flex items-center gap-2">
+                                <span class="material-icons text-nnp-yellow">verified_user</span>
+                                Step 4: Unified Account Activation Slips
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">Both academic and financial clearance criteria have been fulfilled. Accountant has officially cleared and activated your portal account.</p>
+                        </div>
+
+                        <!-- Printable Card Container -->
+                        <div id="activation-card-display" class="border border-slate-200 rounded-2xl p-4 bg-slate-50 flex justify-center">
+                            <!-- CARD BOUNDARY -->
+                            <div id="printable-activation" class="print-container w-full max-w-lg bg-gradient-to-br from-nnp-greenDark to-nnp-green rounded-2xl p-6 text-white shadow-xl relative overflow-hidden border-4 border-nnp-yellow">
+                                <!-- Background watermark details -->
+                                <div class="absolute -right-16 -bottom-16 w-52 h-52 bg-nnp-yellow opacity-10 rounded-full blur-2xl"></div>
+                                <div class="absolute -left-16 -top-16 w-52 h-52 bg-white opacity-10 rounded-full blur-2xl"></div>
+                                <div class="absolute inset-0 bg-opacity-[0.03] bg-[linear-gradient(45deg,#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+                                <!-- Card Header -->
+                                <div class="flex items-center justify-between border-b border-white/20 pb-3">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-white p-1 rounded-full shrink-0 flex items-center justify-center w-10 h-10">
+                                            <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <polygon points="50,5 90,30 90,75 50,95 10,75 10,30" fill="#107F43"/>
+                                                <polygon points="50,11 82,33 82,70 50,86 18,70 18,33" fill="#F1C40F"/>
+                                                <path d="M50,22 L72,40 L60,40 L60,65 L40,65 L40,40 L28,40 Z" fill="#107F43"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-black tracking-tight leading-none text-white">THE NYERI NATIONAL POLYTECHNIC</h4>
+                                            <span class="text-[8px] font-bold text-nnp-yellow uppercase tracking-widest italic">Academic Registry Department</span>
+                                        </div>
+                                    </div>
+                                    <span class="bg-emerald-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-full border border-white/20 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                                        PORTAL ACTIVE
+                                    </span>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="grid grid-cols-12 gap-4 py-4 items-center">
+                                    <!-- Avatar placeholder -->
+                                    <div class="col-span-4 flex flex-col items-center gap-1.5">
+                                        <div class="w-20 h-20 bg-white/10 rounded-xl border border-nnp-yellow/50 flex items-center justify-center relative overflow-hidden shadow-inner">
+                                            <span class="material-icons text-white/50 text-5xl">person</span>
+                                        </div>
+                                        <p class="text-[8px] uppercase tracking-widest text-slate-300 font-bold">Student Pass</p>
+                                    </div>
+
+                                    <!-- Details -->
+                                    <div class="col-span-8 space-y-2 text-xs">
+                                        <div>
+                                            <span class="text-[8px] text-nnp-yellow uppercase tracking-widest font-extrabold">Student Name</span>
+                                            <p class="font-bold text-sm tracking-wide text-white uppercase" id="card-student-name-val">John Doe</p>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div>
+                                                <span class="text-[8px] text-nnp-yellow uppercase tracking-widest font-extrabold">Admission Code</span>
+                                                <p class="font-bold tracking-wider text-slate-100" id="card-student-adm-val">00000</p>
+                                            </div>
+                                            <div>
+                                                <span class="text-[8px] text-nnp-yellow uppercase tracking-widest font-extrabold">Department</span>
+                                                <p class="font-bold text-slate-100" id="card-student-dept-val">Computing</p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <span class="text-[8px] text-nnp-yellow uppercase tracking-widest font-extrabold">Course</span>
+                                            <p class="font-semibold text-slate-200 italic" id="card-student-course-val">Diploma in IT</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card Footer -->
+                                <div class="border-t border-white/20 pt-3 flex justify-between items-center text-[9px]">
+                                    <div>
+                                        <span class="text-[7px] text-nnp-yellow uppercase tracking-widest font-bold block">Security Serial Key</span>
+                                        <p class="font-mono text-slate-300 font-semibold" id="card-student-serial-val">NNP-ACT-2026-X000</p>
+                                    </div>
+                                    <!-- Barcode representation -->
+                                    <div class="bg-white/10 px-2 py-1 rounded border border-white/10 flex items-center">
+                                        <svg class="w-24 h-5" viewBox="0 0 100 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="2" y="2" width="2" height="16" fill="white"/>
+                                            <rect x="6" y="2" width="4" height="16" fill="white"/>
+                                            <rect x="12" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="15" y="2" width="3" height="16" fill="white"/>
+                                            <rect x="20" y="2" width="2" height="16" fill="white"/>
+                                            <rect x="24" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="27" y="2" width="5" height="16" fill="white"/>
+                                            <rect x="34" y="2" width="2" height="16" fill="white"/>
+                                            <rect x="38" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="41" y="2" width="4" height="16" fill="white"/>
+                                            <rect x="47" y="2" width="2" height="16" fill="white"/>
+                                            <rect x="51" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="54" y="2" width="3" height="16" fill="white"/>
+                                            <rect x="59" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="62" y="2" width="4" height="16" fill="white"/>
+                                            <rect x="68" y="2" width="2" height="16" fill="white"/>
+                                            <rect x="72" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="75" y="2" width="5" height="16" fill="white"/>
+                                            <rect x="82" y="2" width="1" height="16" fill="white"/>
+                                            <rect x="85" y="2" width="3" height="16" fill="white"/>
+                                            <rect x="90" y="2" width="2" height="16" fill="white"/>
+                                            <rect x="94" y="2" width="4" height="16" fill="white"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Print Actions -->
+                        <div class="flex flex-col sm:flex-row justify-center gap-3">
+                            <button onclick="window.print()" class="px-5 py-3 bg-nnp-green hover:bg-nnp-greenDark text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
+                                <span class="material-icons">print</span>
+                                Print Portal Activation Slip
+                            </button>
+                            <button onclick="toggleStudentPanel(3)" class="px-5 py-3 border border-slate-200 text-slate-500 rounded-xl font-bold hover:bg-slate-50 transition text-xs flex items-center justify-center gap-1.5">
+                                <span class="material-icons">arrow_back</span>
+                                View Ledger Statement
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 2. HOD ADMINISTRATIVE DASHBOARD -->
+            <div id="hod-workspace" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Assigned Department</p>
+                        <p id="lbl-hod-dept-name" class="text-base font-bold text-nnp-green mt-1">Computing & Informatics</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Awaiting HOD Appraisal</p>
+                        <p id="lbl-hod-pending-count" class="text-xl font-extrabold text-amber-500 mt-1">2 Students</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Approved Competent</p>
+                        <p id="lbl-hod-cleared-count" class="text-xl font-extrabold text-emerald-600 mt-1">0 Students</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">Student Modular Result Slips Queue</h3>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="min-w-full divide-y divide-slate-200 text-xs">
+                            <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-left">
+                                <tr>
+                                    <th class="px-4 py-3">Admission Code</th>
+                                    <th class="px-4 py-3">Student Name</th>
+                                    <th class="px-4 py-3">Course Desk</th>
+                                    <th class="px-4 py-3">Uploaded Transcript Slip</th>
+                                    <th class="px-4 py-3 text-center">Appraisal Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hod-queue-rows" class="divide-y divide-slate-200 font-medium">
+                                <!-- Populated dynamically in JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. FINANCE OFFICER ADMINISTRATIVE PANEL -->
+            <div id="accountant-workspace" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">HOD Approved (Unclear Fees)</p>
+                        <p id="lbl-fin-pending-count" class="text-xl font-extrabold text-amber-500 mt-1">1 Student</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Clearing Threshold Requirement</p>
+                        <p class="text-base font-extrabold text-nnp-green mt-2">Max Outstanding: KSh 10,000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Activated School Portals</p>
+                        <p id="lbl-fin-activated-count" class="text-xl font-extrabold text-emerald-600 mt-1">0 Students</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">Institutional Finance Clearance Desk Queue</h3>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="min-w-full divide-y divide-slate-200 text-xs">
+                            <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-left">
+                                <tr>
+                                    <th class="px-4 py-3">Student Identity</th>
+                                    <th class="px-4 py-3 text-right">Invoiced Fee (KSh)</th>
+                                    <th class="px-4 py-3 text-right">Amount Paid (KSh)</th>
+                                    <th class="px-4 py-3 text-right">Outstanding (KSh)</th>
+                                    <th class="px-4 py-3">Bank Slip Proof</th>
+                                    <th class="px-4 py-3 text-center">Portal Activation Desk</th>
+                                </tr>
+                            </thead>
+                            <tbody id="finance-queue-rows" class="divide-y divide-slate-200 font-medium">
+                                <!-- Populated dynamically in JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. GENERAL ADMINISTRATIVE STAFF WORKSPACE (Admin, Registrar, Lecturer) -->
+            <div id="general-staff-workspace" class="hidden space-y-6">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Enrolled Students</p>
+                        <p class="text-xl font-extrabold text-slate-800 mt-1" id="lbl-gen-total-students">5 Students</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">HOD Competence Rate</p>
+                        <p class="text-xl font-extrabold text-emerald-600 mt-1" id="lbl-gen-competence-rate">0%</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Reconciled Finance Revenue</p>
+                        <p class="text-xl font-extrabold text-nnp-green mt-1" id="lbl-gen-total-revenue">KSh 71,500</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Activated Accounts</p>
+                        <p class="text-xl font-extrabold text-sky-600 mt-1" id="lbl-gen-activated-count">0</p>
+                    </div>
+                </div>
+
+                <!-- Live Master Audit Workspace -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider" id="lbl-gen-panel-title">Polytechnic Registrar Master Audit</h3>
+                        <span class="bg-slate-100 px-3 py-1 rounded text-[10px] font-bold text-slate-500 uppercase tracking-wider" id="lbl-gen-badge">Registrar Access</span>
+                    </div>
+
+                    <!-- Custom Lecturer Grade Editing Dashboard -->
+                    <div id="lecturer-grading-panel" class="hidden space-y-4">
+                        <p class="text-xs text-slate-500">Select a student from the register below to quickly update their marks and post the grades to the department transcripts database:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-slate-500">Student Target</label>
+                                <select id="lecturer-student-select" onchange="loadLecturerStudentGrades()" class="mt-1 block w-full px-2 py-1.5 border rounded text-xs bg-white text-slate-800 font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-slate-500">Unit Coursework</label>
+                                <select id="lecturer-unit-select" class="mt-1 block w-full px-2 py-1.5 border rounded text-xs bg-white text-slate-800"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-slate-500">Grade Score (Marks %)</label>
+                                <div class="flex gap-2 mt-1">
+                                    <input type="number" id="lecturer-mark-input" min="0" max="100" class="w-20 px-2 py-1 border rounded text-xs font-bold text-slate-800">
+                                    <button onclick="postLecturerGrades()" class="px-3 bg-nnp-green text-white font-bold text-xs rounded hover:bg-nnp-greenDark transition">Save Score</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master Records Table -->
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="min-w-full divide-y text-xs">
+                            <thead class="bg-slate-50 font-bold text-slate-500 uppercase tracking-wider text-left">
+                                <tr>
+                                    <th class="px-4 py-3">ADM</th>
+                                    <th class="px-4 py-3">Student Name</th>
+                                    <th class="px-4 py-3">Course / Dept</th>
+                                    <th class="px-4 py-3 text-right">Outstanding Fee</th>
+                                    <th class="px-4 py-3 text-center">HOD Endorsement</th>
+                                    <th class="px-4 py-3 text-center">Clearance Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="general-queue-rows" class="divide-y font-medium">
+                                <!-- Populated in JS dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TRANSCRIPT MODAL POPUP FOR SIMULATING THE RESULTS PREVIEW -->
+        <div id="transcript-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+            <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-100 flex flex-col max-h-[90vh]">
+                <!-- Modal Header -->
+                <div class="bg-nnp-green text-white p-4 flex justify-between items-center">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider">Polytechnic Official Transcript Desk</h3>
+                    <button onclick="closeModal('transcript-modal')" class="text-white hover:text-nnp-yellow"><span class="material-icons">close</span></button>
+                </div>
+                <!-- Modal Body (Print Area) -->
+                <div id="printable-transcript" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-800 print-container flex-grow">
+                    <!-- Letterhead branding -->
+                    <div class="text-center border-b border-slate-200 pb-3">
+                        <h4 class="text-base font-black text-nnp-green">THE NYERI NATIONAL POLYTECHNIC</h4>
+                        <p class="text-[9px] text-slate-500 tracking-wider">Mumbi Road, P.O Box 465-10100, Nyeri, Kenya</p>
+                        <p class="text-[9px] text-slate-500">Contact Desk: +254 724 477 942 | info@thenyeripoly.ac.ke</p>
+                    </div>
+
+                    <!-- Student info block -->
+                    <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                        <div>
+                            <span class="text-[8px] font-bold uppercase text-slate-400 block">Student Name</span>
+                            <span id="transcript-student-name" class="font-bold">Brian Ochieng</span>
+                        </div>
+                        <div>
+                            <span class="text-[8px] font-bold uppercase text-slate-400 block">Admission Code</span>
+                            <span id="transcript-student-adm" class="font-bold">10001</span>
+                        </div>
+                        <div>
+                            <span class="text-[8px] font-bold uppercase text-slate-400 block">Department Desk</span>
+                            <span id="transcript-student-dept" class="font-bold">Computing</span>
+                        </div>
+                        <div>
+                            <span class="text-[8px] font-bold uppercase text-slate-400 block">Exam Series</span>
+                            <span class="font-bold">Modular Term II Exam Series (2026)</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic list of subject scores -->
+                    <div class="space-y-2">
+                        <p class="font-bold text-slate-700 uppercase tracking-wider text-[9px]">Lecturers' Graded Modular Transcript</p>
+                        <div class="border border-slate-200 rounded-lg overflow-hidden">
+                            <table class="min-w-full divide-y divide-slate-200 text-xs">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="px-3 py-2 text-left">Subject Unit</th>
+                                        <th class="px-3 py-2 text-center">Score</th>
+                                        <th class="px-3 py-2 text-right">Appraisal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transcript-grades-rows" class="divide-y divide-slate-200 font-medium text-[11px]">
+                                    <!-- Dynamic elements from JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Stamp placeholder -->
+                    <div class="flex justify-between items-end pt-4">
+                        <div>
+                            <p class="text-[8px] text-slate-400 uppercase">Verification Registry Key</p>
+                            <p class="font-mono text-[9px] text-slate-600" id="transcript-serial">NNP-TRANS-2026-X8412</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="border-2 border-dashed border-emerald-500 rounded-full w-16 h-16 flex items-center justify-center text-[8px] font-bold text-emerald-500 uppercase rotate-12 select-none mx-auto opacity-75">
+                                Verified NNP Exam
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Footer -->
+                <div class="bg-slate-50 p-4 flex justify-between gap-3 no-print">
+                    <button onclick="window.print()" class="px-4 py-2 bg-nnp-green text-white font-bold text-xs rounded-lg hover:bg-nnp-greenDark transition flex items-center gap-1">
+                        <span class="material-icons text-sm">print</span>
+                        Print Slip
+                    </button>
+                    <button onclick="closeModal('transcript-modal')" class="px-4 py-2 border border-slate-200 text-slate-600 font-bold text-xs rounded-lg hover:bg-slate-100 transition">Close Preview</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NNP AI ASSISTANT PANEL INTEGRATOR -->
+        <section id="ai-helpdesk-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 no-print">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- FAQ Left static columns -->
+                <div class="md:w-1/3 space-y-3">
+                    <div class="flex items-center gap-2 text-nnp-green">
+                        <span class="material-icons animate-bounce">smart_toy</span>
+                        <h3 class="text-base font-bold">NNP Institutional AI Helpdesk</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Have portal query obstacles? Ask our AI Helpdesk about the KSh 10,000 threshold, department offices, registration procedures, or dean contacts.
+                    </p>
+                    <div class="space-y-1.5 pt-2">
+                        <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Suggested Queries</p>
+                        <button onclick="askBotSuggested('What is the allowed outstanding balance for portal activation?')" class="w-full text-left p-2 rounded-lg bg-slate-50 hover:bg-nnp-yellowLight hover:text-slate-900 border border-slate-200 text-slate-600 text-[11px] font-semibold transition truncate block">
+                            What is the allowed outstanding balance?
+                        </button>
+                        <button onclick="askBotSuggested('How does HOD result slip clearance work?')" class="w-full text-left p-2 rounded-lg bg-slate-50 hover:bg-nnp-yellowLight hover:text-slate-900 border border-slate-200 text-slate-600 text-[11px] font-semibold transition truncate block">
+                            How does HOD clearance work?
+                        </button>
+                        <button onclick="askBotSuggested('Where is the Dean of Students office located?')" class="w-full text-left p-2 rounded-lg bg-slate-50 hover:bg-nnp-yellowLight hover:text-slate-900 border border-slate-200 text-slate-600 text-[11px] font-semibold transition truncate block">
+                            Where is the Dean of Students office?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat widget area -->
+                <div class="md:w-2/3 flex flex-col h-72 border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+                    <!-- Conversations stack -->
+                    <div id="ai-chat-history" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs">
+                        <div class="flex items-start gap-2 max-w-[85%]">
+                            <div class="bg-nnp-green text-white p-2.5 rounded-2xl rounded-tl-none">
+                                <p class="font-bold text-[9px] mb-0.5 text-nnp-yellow flex items-center gap-1"><span class="material-icons text-xs">smart_toy</span> NNP Support Bot</p>
+                                <p>Welcome to NNP Portal Desk! Ask me any administrative or portal activation questions in Kenya Shillings.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inputs interface -->
+                    <form onsubmit="handleChatBotSubmit(event)" class="bg-white p-2 border-t border-slate-200 flex gap-2">
+                        <input type="text" id="ai-user-query" placeholder="Ask NNP AI Support about clearance, threshold, contacts..." class="flex-grow px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-nnp-green text-slate-800">
+                        <button type="submit" class="px-3 bg-nnp-green hover:bg-nnp-greenDark text-white rounded-lg flex items-center justify-center transition">
+                            <span class="material-icons text-sm">send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SECURE INSTITUTIONAL FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-xs no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Info block -->
+                <div class="space-y-2">
+                    <p class="font-extrabold text-white uppercase tracking-wider text-sm">THE NYERI NATIONAL POLYTECHNIC</p>
+                    <p class="leading-relaxed text-slate-400">
+                        NNP is committed to providing world-class Technical and Vocational Education and Training (TVET) designed to power regional economic industrialization.
+                    </p>
+                </div>
+                <!-- Contacts list -->
+                <div class="space-y-1.5">
+                    <p class="font-extrabold text-white uppercase tracking-wider text-sm">Administration Desk</p>
+                    <ul class="space-y-1">
+                        <li class="flex items-center gap-1.5">
+                            <span class="material-icons text-nnp-yellow text-xs">phone</span>
+                            <span>+254 724 477 942 / +254 061-2032330</span>
+                        </li>
+                        <li class="flex items-center gap-1.5">
+                            <span class="material-icons text-nnp-yellow text-xs">email</span>
+                            <span>info@thenyeripoly.ac.ke / principal@thenyeripoly.ac.ke</span>
+                        </li>
+                        <li class="flex items-center gap-1.5">
+                            <span class="material-icons text-nnp-yellow text-xs">place</span>
+                            <span>P.O. BOX 465-10100, Nyeri, Kenya (Along Mumbi Road)</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Portals list -->
+                <div class="space-y-1">
+                    <p class="font-extrabold text-white uppercase tracking-wider text-sm">Academic Portals</p>
+                    <div class="grid grid-cols-2 gap-1.5 text-slate-400">
+                        <a href="#" class="hover:text-nnp-yellow transition">Dean Office Portal</a>
+                        <a href="#" class="hover:text-nnp-yellow transition">ODeL Portal Desk</a>
+                        <a href="#" class="hover:text-nnp-yellow transition">Exams Result Unit</a>
+                        <a href="#" class="hover:text-nnp-yellow transition">Finance Registry</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <p>&copy; 2026 The Nyeri National Polytechnic Registry. All Rights Reserved.</p>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">Portal Status: Synced & Active (49997.jpg Roster)</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CORE PORTAL BUSINESS LOGIC AND STATE ENGINE -->
+    <script>
+        // MOCK STATE DATABASE - SYNCED TO THE EXACT SPECIFICATIONS OF 49997.jpg
+        const db = {
+            students: {
+                "10001": {
+                    adm: "10001",
+                    name: "Brian Ochieng",
+                    dept: "Computing & Informatics",
+                    course: "Diploma in Information Technology",
+                    transcriptDownloaded: false,
+                    transcriptUploaded: false,
+                    hodStatus: 'Pending',
+                    feeInvoiced: 30000,
+                    feePaid: 25000, // Balance: 5,000 KSh (Eligible: <= 10,000)
+                    receiptUploaded: false,
+                    receiptRef: "",
+                    receiptAmount: 0,
+                    portalActivated: false,
+                    serialKey: "NNP-ACT-2026-X1001"
+                },
+                "10002": {
+                    adm: "10002",
+                    name: "Mary Wambui",
+                    dept: "Computing & Informatics",
+                    course: "Diploma in Computer Science",
+                    transcriptDownloaded: false,
+                    transcriptUploaded: false,
+                    hodStatus: 'Pending',
+                    feeInvoiced: 30000,
+                    feePaid: 15000, // Balance: 15,000 KSh (Ineligible: needs <= 10,000)
+                    receiptUploaded: false,
+                    receiptRef: "",
+                    receiptAmount: 0,
+                    portalActivated: false,
+                    serialKey: "NNP-ACT-2026-X1002"
+                },
+                "10003": {
+                    adm: "10003",
+                    name: "David Kimani",
+                    dept: "Electrical & Electronics Engineering",
+                    course: "Diploma in Electrical Engineering",
+                    transcriptDownloaded: false,
+                    transcriptUploaded: false,
+                    hodStatus: 'Pending',
+                    feeInvoiced: 30000,
+                    feePaid: 30000, // Balance: 0 KSh (Eligible: fully cleared!)
+                    receiptUploaded: false,
+                    receiptRef: "",
+                    receiptAmount: 0,
+                    portalActivated: false,
+                    serialKey: "NNP-ACT-2026-X1003"
+                },
+                "10004": {
+                    adm: "10004",
+                    name: "Jane Nyambura",
+                    dept: "Computing & Informatics",
+                    course: "Certificate in Computer Applications",
+                    transcriptDownloaded: false,
+                    transcriptUploaded: false,
+                    hodStatus: 'Pending',
+                    feeInvoiced: 30000,
+                    feePaid: 21500, // Balance: 8,500 KSh (Eligible: <= 10,000)
+                    receiptUploaded: false,
+                    receiptRef: "",
+                    receiptAmount: 0,
+                    portalActivated: false,
+                    serialKey: "NNP-ACT-2026-X1004"
+                },
+                "10005": {
+                    adm: "10005",
+                    name: "Kevin Mutua",
+                    dept: "Electrical & Electronics Engineering",
+                    course: "Certificate in Electrical Installations",
+                    transcriptDownloaded: false,
+                    transcriptUploaded: false,
+                    hodStatus: 'Pending',
+                    feeInvoiced: 30000,
+                    feePaid: 5000, // Balance: 25,000 KSh (Ineligible: outstanding > 10,000)
+                    receiptUploaded: false,
+                    receiptRef: "",
+                    receiptAmount: 0,
+                    portalActivated: false,
+                    serialKey: "NNP-ACT-2026-X1005"
+                }
+            },
+            
+            // Grades Database loaded by Lecturers
+            grades: {
+                "10001": [
+                    { unit: "Object Oriented Programming (Java)", marks: 76, evaluation: "Competent" },
+                    { unit: "Database Management Systems (SQL)", marks: 82, evaluation: "Competent" },
+                    { unit: "Data Communications & Networking", marks: 68, evaluation: "Competent" },
+                    { unit: "Information System Security Tools", marks: 74, evaluation: "Competent" }
+                ],
+                "10002": [
+                    { unit: "Computer Architecture", marks: 44, evaluation: "Not Competent" },
+                    { unit: "Quantitative Systems & Logic", marks: 52, evaluation: "Competent" },
+                    { unit: "Systems Analysis & Software Design", marks: 61, evaluation: "Competent" },
+                    { unit: "Entrepreneurship Modular Study", marks: 70, evaluation: "Competent" }
+                ],
+                "10003": [
+                    { unit: "Control Systems", marks: 71, evaluation: "Competent" },
+                    { unit: "Electrical Machines", marks: 63, evaluation: "Competent" },
+                    { unit: "Microcontroller Interface Design", marks: 75, evaluation: "Competent" },
+                    { unit: "Engineering Mathematics IV", marks: 80, evaluation: "Competent" }
+                ],
+                "10004": [
+                    { unit: "Basic Computer Applications", marks: 88, evaluation: "Competent" },
+                    { unit: "Principles of Operating Systems", marks: 79, evaluation: "Competent" },
+                    { unit: "Professional Ethics & Practices", marks: 74, evaluation: "Competent" }
+                ],
+                "10005": [
+                    { unit: "Electrical Wiring Concepts", marks: 42, evaluation: "Not Competent" },
+                    { unit: "Engineering Math I", marks: 58, evaluation: "Competent" },
+                    { unit: "Industrial Safety Standards", marks: 61, evaluation: "Competent" }
+                ]
+            }
+        };
+
+        // System Constants
+        const FEE_THRESHOLD_LIMIT = 10000; // Allow maximum 10,000 KSh outstanding balance
+
+        // Active State parameters
+        let activeSession = {
+            role: 'student', // student | hod | accountant | admin | registrar | lecturer
+            userID: '',      // Student ADM or Staff Username
+            studentData: null,
+            activeStudentStep: 1
+        };
+
+        // FLOATING REFERENCE DRAWER TRANSITION CONTROL
+        function toggleReferenceDrawer() {
+            const drawer = document.getElementById('reference-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // AUTOFILL HELPERS FROM DRAWER
+        function autoFillStudent(adm, name) {
+            document.getElementById('student-adm').value = adm;
+            document.getElementById('student-name').value = name;
+            showToast(`Auto-populated details for student: ${name}`, "edit");
+            // If reference drawer is open, auto close on click
+            toggleReferenceDrawer();
+        }
+
+        function autoFillStaff(username, password) {
+            document.getElementById('staff-username').value = username;
+            document.getElementById('staff-password').value = password;
+            showToast(`Auto-populated credentials for: ${username}`, "lock");
+            toggleReferenceDrawer();
+        }
+
+        function showToast(message, icon = "info") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.className = "fixed top-5 right-5 z-50 transform translate-y-0 opacity-100 transition-all duration-300 pointer-events-auto no-print";
+            
+            setTimeout(() => {
+                toast.className = "fixed top-5 right-5 z-50 transform translate-y-[-120px] opacity-0 transition-all duration-300 pointer-events-none no-print";
+            }, 3000);
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function triggerFileUpload(id) {
+            document.getElementById(id).click();
+        }
+
+        // CORE STUDENT PORTAL LOGIN DESK
+        function handleStudentLogin(event) {
+            event.preventDefault();
+            const adm = document.getElementById('student-adm').value.trim();
+            const name = document.getElementById('student-name').value.trim();
+            
+            if (!/^\d{5}$/.test(adm)) {
+                showToast("Admission number must be exactly a 5-digit number (e.g. 10001).", "error");
+                return;
+            }
+            if (!name) {
+                showToast("Please enter your registered name.", "error");
+                return;
+            }
+
+            // Verify in student schema
+            let student = db.students[adm];
+            if (!student) {
+                showToast("Admission number not found in official rosters.", "error");
+                return;
+            }
+
+            // Also check that name is close/matches roughly
+            if (student.name.toLowerCase() !== name.toLowerCase()) {
+                showToast("Mismatched name for this admission key. Check the guide drawer.", "error");
+                return;
+            }
+
+            activeSession.role = 'student';
+            activeSession.userID = adm;
+            activeSession.studentData = student;
+            launchDashboard();
+        }
+
+        // CORE STAFF LOGIN DESK
+        function handleStaffLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('staff-username').value.trim();
+            const password = document.getElementById('staff-password').value;
+
+            // Match passwords verbatim from guidelines / 49997.jpg
+            if (username === 'admin' && password === 'admin123') {
+                activeSession.role = 'admin';
+            } else if (username === 'hod.ict' && password === 'hod123') {
+                activeSession.role = 'hod';
+            } else if (username === 'hod.eee' && password === 'hod123') {
+                activeSession.role = 'hod';
+            } else if (username === 'lecturer1' && password === 'lect123') {
+                activeSession.role = 'lecturer';
+            } else if (username === 'finance1' && password === 'fin123') {
+                activeSession.role = 'accountant';
+            } else if (username === 'registrar' && password === 'reg123') {
+                activeSession.role = 'registrar';
+            } else {
+                showToast("Incorrect Username or Password security key combination.", "error");
+                return;
+            }
+
+            activeSession.userID = username;
+            launchDashboard();
+        }
+
+        // DASHBOARD PANELS CONTROLLER
+        function launchDashboard() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('portal-dashboard').classList.remove('hidden');
+
+            // Render navigation profiles
+            const nameLabel = document.getElementById('profile-display-name');
+            const metaLabel = document.getElementById('profile-meta-line');
+            const deptLabel = document.getElementById('profile-department-line');
+            const tagLabel = document.getElementById('profile-role-tag');
+            const iconLabel = document.getElementById('profile-icon');
+
+            // Hide all workspaces
+            document.getElementById('student-workspace').classList.add('hidden');
+            document.getElementById('hod-workspace').classList.add('hidden');
+            document.getElementById('accountant-workspace').classList.add('hidden');
+            document.getElementById('general-staff-workspace').classList.add('hidden');
+
+            if (activeSession.role === 'student') {
+                const st = activeSession.studentData;
+                nameLabel.textContent = st.name;
+                metaLabel.textContent = `ADM CODE: ${st.adm}`;
+                deptLabel.textContent = `Department: ${st.dept}`;
+                tagLabel.textContent = "Student";
+                tagLabel.className = "bg-nnp-yellow text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider";
+                iconLabel.textContent = "account_circle";
+
+                document.getElementById('student-workspace').classList.remove('hidden');
+                syncStudentStepperDisplay();
+                
+            } else if (activeSession.role === 'hod') {
+                const dept = activeSession.userID.includes('ict') ? "Computing & Informatics" : "Electrical & Electronics Engineering";
+                nameLabel.textContent = activeSession.userID === 'hod.ict' ? "HOD ICT (Computing)" : "HOD EEE (Electrical)";
+                metaLabel.textContent = `Staff Username: ${activeSession.userID}`;
+                deptLabel.textContent = `HOD Cleans Desk: ${dept}`;
+                tagLabel.textContent = "HOD Authority";
+                tagLabel.className = "bg-nnp-green text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-nnp-yellow";
+                iconLabel.textContent = "school";
+
+                document.getElementById('hod-workspace').classList.remove('hidden');
+                renderHODDeskQueue();
+                
+            } else if (activeSession.role === 'accountant') {
+                nameLabel.textContent = `Finance Officer Desk`;
+                metaLabel.textContent = `Staff Username: ${activeSession.userID}`;
+                deptLabel.textContent = `School Treasury & Fee Ledger Desk`;
+                tagLabel.textContent = "Finance Registry";
+                tagLabel.className = "bg-teal-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider";
+                iconLabel.textContent = "account_balance_wallet";
+
+                document.getElementById('accountant-workspace').classList.remove('hidden');
+                renderFinanceDeskQueue();
+            } else {
+                // Registrar, Admin, or Lecturer Roles
+                document.getElementById('general-staff-workspace').classList.remove('hidden');
+                document.getElementById('lecturer-grading-panel').classList.add('hidden');
+
+                if (activeSession.role === 'admin') {
+                    nameLabel.textContent = `System Administrator`;
+                    metaLabel.textContent = `Username: ${activeSession.userID}`;
+                    deptLabel.textContent = `Unified System Control & Security Configuration`;
+                    tagLabel.textContent = "Admin";
+                    tagLabel.className = "bg-sky-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider";
+                    iconLabel.textContent = "shield";
+
+                    document.getElementById('lbl-gen-panel-title').textContent = "Administrator System Overview";
+                    document.getElementById('lbl-gen-badge').textContent = "Admin Control";
+                } else if (activeSession.role === 'registrar') {
+                    nameLabel.textContent = `Registrar Academics`;
+                    metaLabel.textContent = `Username: ${activeSession.userID}`;
+                    deptLabel.textContent = `Academic Admissions & Clearance Board`;
+                    tagLabel.textContent = "Registrar";
+                    tagLabel.className = "bg-fuchsia-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider";
+                    iconLabel.textContent = "fact_check";
+
+                    document.getElementById('lbl-gen-panel-title').textContent = "Polytechnic Registrar Audit Roster";
+                    document.getElementById('lbl-gen-badge').textContent = "Registrar Audit";
+                } else if (activeSession.role === 'lecturer') {
+                    nameLabel.textContent = `Modular Lecturer Desk`;
+                    metaLabel.textContent = `Username: ${activeSession.userID}`;
+                    deptLabel.textContent = `Exams Department - Grade Book Console`;
+                    tagLabel.textContent = "Lecturer";
+                    tagLabel.className = "bg-indigo-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider";
+                    iconLabel.textContent = "draw";
+
+                    document.getElementById('lbl-gen-panel-title').textContent = "Lecturer Unit Evaluation Panel";
+                    document.getElementById('lbl-gen-badge').textContent = "Lecturer Access";
+                    document.getElementById('lecturer-grading-panel').classList.remove('hidden');
+
+                    initLecturerSelectOptions();
+                }
+
+                renderGeneralAuditTable();
+            }
+        }
+
+        function logout() {
+            activeSession.userID = '';
+            activeSession.studentData = null;
+            document.getElementById('portal-dashboard').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            showToast("Logged out from NNP Portal.", "info");
+        }
+
+        // STUDENT STEPPER NAVIGATION SYNC
+        function syncStudentStepperDisplay() {
+            const st = activeSession.studentData;
+
+            // Recalculate automatic stepper active index based on actions
+            if (!st.transcriptDownloaded) {
+                activeSession.activeStudentStep = 1;
+            } else if (!st.transcriptUploaded) {
+                activeSession.activeStudentStep = 2;
+            } else if (st.hodStatus !== 'Competent' || !st.receiptUploaded || (st.feeInvoiced - st.feePaid > FEE_THRESHOLD_LIMIT) || !st.portalActivated) {
+                activeSession.activeStudentStep = 3;
+            } else {
+                activeSession.activeStudentStep = 4;
+            }
+
+            // Sync Stepper Badges
+            for (let i = 1; i <= 4; i++) {
+                const container = document.getElementById(`st-step-${i}`);
+                const num = document.getElementById(`st-step-num-${i}`);
+                const check = document.getElementById(`st-step-check-${i}`);
+
+                // Check individual step markers completed
+                let isStepComplete = false;
+                if (i === 1 && st.transcriptDownloaded) isStepComplete = true;
+                if (i === 2 && st.transcriptUploaded) isStepComplete = true;
+                if (i === 3 && st.receiptUploaded && (st.feeInvoiced - st.feePaid <= FEE_THRESHOLD_LIMIT)) isStepComplete = true;
+                if (i === 4 && st.portalActivated) isStepComplete = true;
+
+                if (isStepComplete) {
+                    check.classList.remove('hidden');
+                    num.classList.add('hidden');
+                } else {
+                    check.classList.add('hidden');
+                    num.classList.remove('hidden');
+                }
+
+                // Highlight active block
+                if (i === activeSession.activeStudentStep) {
+                    container.className = "flex items-center gap-3 p-3 rounded-xl border-2 border-nnp-green bg-nnp-green/5 text-nnp-green transition cursor-pointer";
+                } else {
+                    container.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer";
+                }
+            }
+
+            // Unveil correct panels
+            toggleStudentPanel(activeSession.activeStudentStep);
+        }
+
+        function toggleStudentPanel(step) {
+            // Hide all
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`st-panel-${i}`).classList.add('hidden');
+            }
+            // Show target
+            document.getElementById(`st-panel-${step}`).classList.remove('hidden');
+
+            const st = activeSession.studentData;
+            
+            // PANEL 1 LOGIC
+            const btn1 = document.getElementById('btn-st-goto-step2');
+            if (st.transcriptDownloaded) {
+                document.getElementById('slip-download-success-marker').classList.remove('hidden');
+                btn1.disabled = false;
+                btn1.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nnp-green hover:bg-nnp-greenDark shadow transition flex items-center gap-1";
+            } else {
+                document.getElementById('slip-download-success-marker').classList.add('hidden');
+                btn1.disabled = true;
+                btn1.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition";
+            }
+
+            // PANEL 2 LOGIC
+            const btn2 = document.getElementById('btn-st-goto-step3');
+            const feedback = document.getElementById('hod-review-feedback-banner');
+            const statusBadge = document.getElementById('hod-status-badge');
+            const fIcon = document.getElementById('hod-feedback-icon');
+            const fTitle = document.getElementById('hod-feedback-title');
+            const fDesc = document.getElementById('hod-feedback-desc');
+
+            if (st.transcriptUploaded) {
+                feedback.classList.remove('hidden');
+                if (st.hodStatus === 'Pending') {
+                    feedback.className = "p-4 rounded-xl border border-amber-200 bg-amber-50/50 text-amber-800 space-y-2";
+                    statusBadge.className = "px-3 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800";
+                    statusBadge.textContent = "Pending HOD Appraisal";
+                    fIcon.className = "material-icons text-amber-600 text-lg";
+                    fIcon.textContent = "schedule";
+                    fTitle.textContent = "Cleared Pending Audit";
+                    fDesc.textContent = "Your slip has been uploaded securely. Respective Dean is clearing documents in chronological order.";
+                    btn2.disabled = true;
+                    btn2.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition";
+                } else if (st.hodStatus === 'Competent') {
+                    feedback.className = "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 space-y-2";
+                    statusBadge.className = "px-3 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800";
+                    statusBadge.textContent = "Cleared Competent";
+                    fIcon.className = "material-icons text-emerald-600 text-lg";
+                    fIcon.textContent = "check_circle";
+                    fTitle.textContent = "Clearance Accepted!";
+                    fDesc.textContent = "Dean confirmed previous module records are cleared as Competent. Proceed to submit ledger receipts.";
+                    btn2.disabled = false;
+                    btn2.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nnp-green hover:bg-nnp-greenDark shadow transition flex items-center gap-1";
+                } else {
+                    feedback.className = "p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 space-y-2";
+                    statusBadge.className = "px-3 py-1 rounded-full text-[10px] font-extrabold uppercase bg-red-100 text-red-800";
+                    statusBadge.textContent = "Rejected - Referrals";
+                    fIcon.className = "material-icons text-red-600 text-lg";
+                    fIcon.textContent = "cancel";
+                    fTitle.textContent = "Clearance Blocked";
+                    fDesc.textContent = "Dean recorded retake references. Report immediately to your Departmental Dean office to address discrepancies.";
+                    btn2.disabled = true;
+                    btn2.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition";
+                }
+            } else {
+                feedback.classList.add('hidden');
+                btn2.disabled = true;
+            }
+
+            // PANEL 3 LOGIC
+            if (step === 3) {
+                renderStudentFinanceLedger();
+            }
+
+            // PANEL 4 LOGIC
+            if (st.portalActivated) {
+                // Sync Printable Card fields
+                document.getElementById('card-student-name-val').textContent = st.name;
+                document.getElementById('card-student-adm-val').textContent = st.adm;
+                document.getElementById('card-student-dept-val').textContent = st.dept;
+                document.getElementById('card-student-course-val').textContent = st.course;
+                document.getElementById('card-student-serial-val').textContent = st.serialKey;
+            }
+        }
+
+        function downloadResultSlip() {
+            const st = activeSession.studentData;
+            st.transcriptDownloaded = true;
+
+            // Prepare grades dynamically inside Modal
+            document.getElementById('transcript-student-name').textContent = st.name;
+            document.getElementById('transcript-student-adm').textContent = st.adm;
+            document.getElementById('transcript-student-dept').textContent = st.dept;
+            document.getElementById('transcript-serial').textContent = `NNP-TRANS-2026-X${st.adm}`;
+
+            const gradesTable = document.getElementById('transcript-grades-rows');
+            gradesTable.innerHTML = '';
+            
+            const results = db.grades[st.adm] || [];
+            results.forEach(r => {
+                const markColor = r.marks >= 50 ? 'text-emerald-700' : 'text-red-600';
+                const statusPill = r.evaluation === 'Competent' 
+                    ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[10px] font-bold">COMPETENT</span>`
+                    : `<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded text-[10px] font-bold">REFERRAL</span>`;
+
+                gradesTable.innerHTML += `
+                    <tr>
+                        <td class="px-3 py-2 font-semibold text-slate-700">${r.unit}</td>
+                        <td class="px-3 py-2 text-center font-bold font-mono ${markColor}">${r.marks}%</td>
+                        <td class="px-3 py-2 text-right">${statusPill}</td>
+                    </tr>
+                `;
+            });
+
+            openModal('transcript-modal');
+            syncStudentStepperDisplay();
+            showToast("Result slip compiled and generated successfully.", "check_circle");
+        }
+
+        function uploadTranscriptFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const st = activeSession.studentData;
+            document.getElementById('st-upload-placeholder').classList.add('hidden');
+            const progressArea = document.getElementById('st-upload-progress');
+            progressArea.classList.remove('hidden');
+
+            let progress = 0;
+            const bar = document.getElementById('st-progress-bar');
+            const label = document.getElementById('st-progress-percent');
+
+            const interval = setInterval(() => {
+                progress += 20;
+                bar.style.width = `${progress}%`;
+                label.textContent = `${progress}%`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    st.transcriptUploaded = true;
+                    // Auto-sync status of uploads inside dashboards
+                    progressArea.classList.add('hidden');
+                    document.getElementById('st-upload-placeholder').classList.remove('hidden');
+                    
+                    syncStudentStepperDisplay();
+                    showToast("Modular result slip uploaded. Awaiting HOD verification.", "check_circle");
+                }
+            }, 150);
+        }
+
+        function renderStudentFinanceLedger() {
+            const st = activeSession.studentData;
+            const invoiced = st.feeInvoiced;
+            const paid = st.feePaid;
+            const balance = invoiced - paid;
+
+            document.getElementById('lbl-ledger-invoiced').textContent = `KSh ${invoiced.toLocaleString()}`;
+            document.getElementById('lbl-ledger-paid').textContent = `KSh ${paid.toLocaleString()}`;
+            document.getElementById('lbl-ledger-balance').textContent = `KSh ${balance.toLocaleString()}`;
+
+            const feedbackStrip = document.getElementById('fee-threshold-feedback-strip');
+            const btnGoto4 = document.getElementById('btn-st-goto-step4');
+
+            if (balance <= FEE_THRESHOLD_LIMIT) {
+                // Clear state
+                feedbackStrip.className = "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs flex items-start gap-2.5";
+                feedbackStrip.innerHTML = `
+                    <span class="material-icons text-emerald-600">verified</span>
+                    <div>
+                        <p class="font-bold">Finances Passed Audit</p>
+                        <p class="text-[11px] text-emerald-700 mt-0.5">Outstanding balance of <strong>KSh ${balance.toLocaleString()}</strong> meets the polytechnic allowance limit of KSh 10,000.</p>
+                    </div>
+                `;
+                
+                // Block forward transition till Accountant officially logs in and activates
+                if (st.portalActivated) {
+                    btnGoto4.disabled = false;
+                    btnGoto4.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nnp-green hover:bg-nnp-greenDark shadow transition flex items-center gap-1";
+                } else {
+                    btnGoto4.disabled = true;
+                    btnGoto4.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition";
+                    feedbackStrip.innerHTML += `
+                        <p class="mt-2 text-[10px] font-bold text-nnp-green uppercase tracking-wide flex items-center gap-1">
+                            <span class="material-icons text-xs animate-spin">sync</span>
+                            Awaiting Accountant Activation Action
+                        </p>
+                    `;
+                }
+            } else {
+                feedbackStrip.className = "p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 text-xs flex items-start gap-2.5";
+                feedbackStrip.innerHTML = `
+                    <span class="material-icons text-red-600">warning</span>
+                    <div>
+                        <p class="font-bold">Clearance Limit Exceeded</p>
+                        <p class="text-[11px] text-red-700 mt-0.5">Outstanding balance of <strong>KSh ${balance.toLocaleString()}</strong> exceeds the maximum KSh 10,000 threshold. Submit a payment slip above to reduce the balance.</p>
+                    </div>
+                `;
+                btnGoto4.disabled = true;
+                btnGoto4.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 bg-slate-100 cursor-not-allowed flex items-center gap-1 transition";
+            }
+        }
+
+        function uploadReceiptFile(event) {
+            const file = event.target.files[0];
+            const amount = parseFloat(document.getElementById('receipt-amount').value);
+            const ref = document.getElementById('receipt-ref').value.trim();
+
+            if (!file) return;
+            if (isNaN(amount) || amount <= 0) {
+                showToast("Please declare a valid transaction amount first.", "error");
+                return;
+            }
+
+            const st = activeSession.studentData;
+            document.getElementById('st-receipt-placeholder').classList.add('hidden');
+            const progressArea = document.getElementById('st-receipt-progress');
+            progressArea.classList.remove('hidden');
+
+            let progress = 0;
+            const bar = document.getElementById('st-receipt-progress-bar');
+            const label = document.getElementById('st-receipt-progress-pct');
+
+            const interval = setInterval(() => {
+                progress += 25;
+                bar.style.width = `${progress}%`;
+                label.textContent = `${progress}%`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    // State storage update
+                    st.receiptUploaded = true;
+                    st.receiptRef = ref;
+                    st.receiptAmount = amount;
+
+                    // Automatically reflect in history so Accountants can see it instantly
+                    progressArea.classList.add('hidden');
+                    document.getElementById('st-receipt-placeholder').classList.remove('hidden');
+
+                    renderStudentFinanceLedger();
+                    showToast("Payment receipt registered. Awaiting Accountant review.", "check_circle");
+                }
+            }, 150);
+        }
+
+        // HOD WORKSPACE CONTROLLERS
+        function renderHODDeskQueue() {
+            const container = document.getElementById('hod-queue-rows');
+            container.innerHTML = '';
+
+            const dept = activeSession.userID.includes('ict') ? "Computing & Informatics" : "Electrical & Electronics Engineering";
+            document.getElementById('lbl-hod-dept-name').textContent = dept;
+
+            const targetStudents = Object.values(db.students).filter(st => st.dept === dept && st.transcriptUploaded);
+
+            let pendingCount = 0;
+            let clearedCount = 0;
+
+            if (targetStudents.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-4 py-8 text-center text-slate-400 italic">No submitted modular slips currently in clearance queue for ${dept}.</td>
+                    </tr>
+                `;
+            } else {
+                targetStudents.forEach(st => {
+                    if (st.hodStatus === 'Pending') pendingCount++;
+                    if (st.hodStatus === 'Competent') clearedCount++;
+
+                    const fileLink = `<button onclick="downloadResultSlipForStudent('${st.adm}')" class="text-nnp-green font-bold hover:underline flex items-center gap-1"><span class="material-icons text-sm">attachment</span> View Slip</button>`;
+                    
+                    let appraisalControls = '';
+                    if (st.hodStatus === 'Pending') {
+                        appraisalControls = `
+                            <div class="flex justify-center gap-2">
+                                <button onclick="appraiseStudent('${st.adm}', 'Competent')" class="bg-nnp-green hover:bg-nnp-greenDark text-white px-2.5 py-1.5 rounded font-extrabold text-[10px] tracking-wide shadow flex items-center gap-0.5 uppercase">
+                                    <span class="material-icons text-xs">done</span> Competent
+                                </button>
+                                <button onclick="appraiseStudent('${st.adm}', 'Not Competent')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded font-extrabold text-[10px] tracking-wide shadow flex items-center gap-0.5 uppercase">
+                                    <span class="material-icons text-xs">close</span> Incompetent
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        const bg = st.hodStatus === 'Competent' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800';
+                        appraisalControls = `
+                            <div class="text-center font-bold">
+                                <span class="${bg} px-3 py-1 rounded text-[10px] uppercase font-extrabold">${st.hodStatus}</span>
+                                <button onclick="resetAppraisal('${st.adm}')" class="text-slate-400 hover:text-slate-600 ml-2" title="Reset"><span class="material-icons text-xs align-middle">replay</span></button>
+                            </div>
+                        `;
+                    }
+
+                    container.innerHTML += `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-4 py-3 whitespace-nowrap font-bold text-slate-900">${st.adm}</td>
+                            <td class="px-4 py-3">${st.name}</td>
+                            <td class="px-4 py-3 text-slate-500">${st.course}</td>
+                            <td class="px-4 py-3">${fileLink}</td>
+                            <td class="px-4 py-3 text-center">${appraisalControls}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById('lbl-hod-pending-count').textContent = `${pendingCount} Student${pendingCount !== 1 ? 's' : ''}`;
+            document.getElementById('lbl-hod-cleared-count').textContent = `${clearedCount} Student${clearedCount !== 1 ? 's' : ''}`;
+        }
+
+        function downloadResultSlipForStudent(adm) {
+            const current = activeSession.studentData;
+            activeSession.studentData = db.students[adm];
+            downloadResultSlip();
+            activeSession.studentData = current;
+        }
+
+        function appraiseStudent(adm, status) {
+            db.students[adm].hodStatus = status;
+            renderHODDeskQueue();
+            showToast(`Clearance marked: Student ${db.students[adm].name} flagged as ${status}.`, status === 'Competent' ? 'info' : 'warning');
+        }
+
+        function resetAppraisal(adm) {
+            db.students[adm].hodStatus = 'Pending';
+            renderHODDeskQueue();
+            showToast("Appraisal reset to pending audit state.", "info");
+        }
+
+        // FINANCE AND ACCOUNTANT OPERATIONS
+        function renderFinanceDeskQueue() {
+            const container = document.getElementById('finance-queue-rows');
+            container.innerHTML = '';
+
+            // Filter students cleared as Competent by HOD
+            const qualifiedStudents = Object.values(db.students).filter(st => st.hodStatus === 'Competent');
+
+            let pendingCount = 0;
+            let activatedCount = 0;
+
+            if (qualifiedStudents.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-slate-400 italic font-medium">No HOD Approved (Competent) student slips currently in registry queue.</td>
+                    </tr>
+                `;
+            } else {
+                qualifiedStudents.forEach(st => {
+                    const outstanding = st.feeInvoiced - st.feePaid;
+                    if (!st.portalActivated) pendingCount++;
+                    else activatedCount++;
+
+                    let slipProof = '';
+                    if (st.receiptUploaded) {
+                        slipProof = `
+                            <div class="text-xs">
+                                <span class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded text-[9px] font-bold block w-fit mb-1 uppercase">${st.receiptRef}</span>
+                                <button onclick="reconcileAndCreditReceipt('${st.adm}')" class="text-nnp-green hover:underline font-bold text-[10px] flex items-center gap-0.5">
+                                    <span class="material-icons text-xs">account_balance</span>
+                                    Compare Ledger & Credit (+ KSh ${st.receiptAmount.toLocaleString()})
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        slipProof = `<span class="text-slate-400 italic text-[10px]">No slip proof uploaded yet</span>`;
+                    }
+
+                    let actionCol = '';
+                    if (st.portalActivated) {
+                        actionCol = `<span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase">PORTAL ACTIVE</span>`;
+                    } else {
+                        // Enforce maximum outstanding fee balance (KSh 10,000 limit)
+                        if (outstanding <= FEE_THRESHOLD_LIMIT) {
+                            actionCol = `
+                                <button onclick="activateStudentAccount('${st.adm}')" class="w-full bg-nnp-green hover:bg-nnp-greenDark text-white px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1 shadow">
+                                    <span class="material-icons text-xs">power_settings_new</span> Activate Portal
+                                </button>
+                            `;
+                        } else {
+                            actionCol = `
+                                <div class="text-center">
+                                    <span class="text-red-600 font-bold block text-[10px] mb-1">Threshold Blocked</span>
+                                    <span class="text-slate-400 text-[9px] leading-tight block max-w-[120px] mx-auto">Requires outstanding balance &le; KSh 10,000</span>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    container.innerHTML += `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-4 py-3">
+                                <p class="font-bold text-slate-900">${st.name}</p>
+                                <p class="text-[10px] text-slate-500 uppercase">ADM: ${st.adm} | ${st.dept}</p>
+                            </td>
+                            <td class="px-4 py-3 text-right font-mono font-bold text-slate-700">KSh ${st.feeInvoiced.toLocaleString()}</td>
+                            <td class="px-4 py-3 text-right font-mono font-bold text-emerald-600">KSh ${st.feePaid.toLocaleString()}</td>
+                            <td class="px-4 py-3 text-right font-mono font-bold text-red-600">KSh ${outstanding.toLocaleString()}</td>
+                            <td class="px-4 py-3">${slipProof}</td>
+                            <td class="px-4 py-3 text-center">${actionCol}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById('lbl-fin-pending-count').textContent = `${pendingCount} Student${pendingCount !== 1 ? 's' : ''}`;
+            document.getElementById('lbl-fin-activated-count').textContent = `${activatedCount} Student${activatedCount !== 1 ? 's' : ''}`;
+        }
+
+        function reconcileAndCreditReceipt(adm) {
+            const st = db.students[adm];
+            st.feePaid += st.receiptAmount;
+            st.receiptUploaded = false; // Reset to resolved
+            st.receiptRef = "";
+            st.receiptAmount = 0;
+
+            renderFinanceDeskQueue();
+            showToast(`Reconciled statement: Credited KSh ${st.feePaid.toLocaleString()} to ledger.`, "check_circle");
+        }
+
+        function activateStudentAccount(adm) {
+            db.students[adm].portalActivated = true;
+            renderFinanceDeskQueue();
+            showToast(`Portal Activation: Student ${db.students[adm].name} is now cleared and fully active!`, "verified");
+        }
+
+        // GENERAL AUDIT VIEW WORKSPACE (For Admin, Registrar, Lecturer)
+        function renderGeneralAuditTable() {
+            const container = document.getElementById('general-queue-rows');
+            container.innerHTML = '';
+
+            const allStudents = Object.values(db.students);
+            
+            let totalStudents = allStudents.length;
+            let competentCount = 0;
+            let totalRevenue = 0;
+            let activatedCount = 0;
+
+            allStudents.forEach(st => {
+                const outstanding = st.feeInvoiced - st.feePaid;
+                totalRevenue += st.feePaid;
+                
+                if (st.hodStatus === 'Competent') competentCount++;
+                if (st.portalActivated) activatedCount++;
+
+                const hodBadge = st.hodStatus === 'Competent' 
+                    ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[10px] font-bold">COMPETENT</span>`
+                    : st.hodStatus === 'Not Competent'
+                        ? `<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded text-[10px] font-bold">REJECTED</span>`
+                        : `<span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold">AWAITING</span>`;
+
+                const clearanceBadge = st.portalActivated 
+                    ? `<span class="bg-emerald-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">PORTAL ACTIVE</span>`
+                    : outstanding <= FEE_THRESHOLD_LIMIT 
+                        ? `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-[10px] font-bold">PENDING FINAL ACT.</span>`
+                        : `<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded text-[10px] font-bold">FEE BLOCKED</span>`;
+
+                container.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition border-b">
+                        <td class="px-4 py-3 font-bold text-slate-900">${st.adm}</td>
+                        <td class="px-4 py-3">${st.name}</td>
+                        <td class="px-4 py-3 text-slate-500">${st.course}</td>
+                        <td class="px-4 py-3 text-right font-mono font-semibold">KSh ${outstanding.toLocaleString()}</td>
+                        <td class="px-4 py-3 text-center">${hodBadge}</td>
+                        <td class="px-4 py-3 text-center">${clearanceBadge}</td>
+                    </tr>
+                `;
+            });
+
+            // Update stats
+            document.getElementById('lbl-gen-total-students').textContent = `${totalStudents} Students`;
+            document.getElementById('lbl-gen-competence-rate').textContent = `${Math.round((competentCount/totalStudents)*100)}%`;
+            document.getElementById('lbl-gen-total-revenue').textContent = `KSh ${totalRevenue.toLocaleString()}`;
+            document.getElementById('lbl-gen-activated-count').textContent = activatedCount;
+        }
+
+        function initLecturerSelectOptions() {
+            const selectStud = document.getElementById('lecturer-student-select');
+            selectStud.innerHTML = '';
+            
+            Object.values(db.students).forEach(st => {
+                selectStud.innerHTML += `<option value="${st.adm}">${st.name} (${st.adm})</option>`;
+            });
+
+            loadLecturerStudentGrades();
+        }
+
+        function loadLecturerStudentGrades() {
+            const adm = document.getElementById('lecturer-student-select').value;
+            const selectUnit = document.getElementById('lecturer-unit-select');
+            selectUnit.innerHTML = '';
+
+            const units = db.grades[adm] || [];
+            units.forEach((u, idx) => {
+                selectUnit.innerHTML += `<option value="${idx}">${u.unit} (Current: ${u.marks}%)</option>`;
+            });
+
+            if (units.length > 0) {
+                document.getElementById('lecturer-mark-input').value = units[0].marks;
+            }
+        }
+
+        function postLecturerGrades() {
+            const adm = document.getElementById('lecturer-student-select').value;
+            const unitIdx = document.getElementById('lecturer-unit-select').value;
+            const mark = parseInt(document.getElementById('lecturer-mark-input').value);
+
+            if (isNaN(mark) || mark < 0 || mark > 100) {
+                showToast("Please enter a valid academic score between 0% and 100%.", "error");
+                return;
+            }
+
+            // Post grade
+            const targetUnit = db.grades[adm][unitIdx];
+            targetUnit.marks = mark;
+            targetUnit.evaluation = mark >= 50 ? "Competent" : "Not Competent";
+
+            // Recalculate status flags
+            const hasReferral = db.grades[adm].some(g => g.evaluation === "Not Competent");
+            db.students[adm].hodStatus = hasReferral ? "Not Competent" : "Pending";
+
+            loadLecturerStudentGrades();
+            renderGeneralAuditTable();
+            showToast("Academic transcript score posted successfully.", "check_circle");
+        }
+
+        async function handleChatBotSubmit(event) {
+            event.preventDefault();
+            const inputField = document.getElementById('ai-user-query');
+            const query = inputField.value.trim();
+            if (!query) return;
+
+            appendChatMessage('user', query);
+            inputField.value = '';
+
+            const loadingID = appendChatMessage('bot', 'Refining guidelines and consulting academic registry... <span class="animate-pulse">⏳</span>');
+
+            try {
+                const response = await fetchGeminiFAQResponse(query);
+                removeChatMessage(loadingID);
+                appendChatMessage('bot', response);
+            } catch (err) {
+                removeChatMessage(loadingID);
+                appendChatMessage('bot', "Apologies! The registry helpdesk is currently offline. Please note: Student outstanding balances must be under KSh 10,000 to trigger active credentials, and transcripts must be marked Competent by your respective HOD first.");
+            }
+        }
+
+        function askBotSuggested(query) {
+            document.getElementById('ai-user-query').value = query;
+            handleChatBotSubmit({ preventDefault: () => {} });
+        }
+
+        function appendChatMessage(sender, text) {
+            const container = document.getElementById('ai-chat-history');
+            const id = 'msg-' + Math.random().toString(36).substring(2,7);
+
+            let msgHTML = '';
+            if (sender === 'user') {
+                msgHTML = `
+                    <div id="${id}" class="flex items-start gap-2 max-w-[85%] ml-auto justify-end">
+                        <div class="bg-slate-200 text-slate-800 p-2.5 rounded-2xl rounded-tr-none">
+                            <p class="font-bold text-[9px] mb-0.5 text-slate-500">Student Applicant</p>
+                            <p>${text}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                msgHTML = `
+                    <div id="${id}" class="flex items-start gap-2 max-w-[85%]">
+                        <div class="bg-nnp-green text-white p-2.5 rounded-2xl rounded-tl-none">
+                            <p class="font-bold text-[9px] mb-0.5 text-nnp-yellow flex items-center gap-1">
+                                <span class="material-icons text-[10px]">smart_toy</span> NNP AI Helpdesk
+                            </p>
+                            <p>${text}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML += msgHTML;
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeChatMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        async function fetchGeminiFAQResponse(prompt) {
+            const systemPrompt = `
+                You are a world-class FAQ support agent for The Nyeri National Polytechnic (NNP) Student Portal Registry.
+                Be concise, helpful, and highly contextual. Ensure all amounts are discussed strictly in Kenya Shillings (KSh).
+                Always base your facts on these specific NNP operational rules:
+                - Student Admission Codes are STRICTLY only 5-digit numbers (e.g. 10001, 10002). No other formats.
+                - Students must FIRST download their Lecturer Result Slips, then upload them in Step 2 to initiate HOD Clearance.
+                - Respective Department Deans / HODs must audit slips and flag the Student as 'Competent' to push them to Step 3 (Finance Registry Desk).
+                - The Outstanding Fee threshold allowed for portal activation is a MAXIMUM balance of KSh 10,000 (meaning any balance under or equal to KSh 10,000 is accepted to clear).
+                - Accountant reviews proof (bank statement or Mpesa receipt serial) and activates the account, which generates a printable active portal slip on the Student page.
+                - NNP Location: Along Mumbi Road, Nyeri, Kenya. P.O. BOX 465-10100. Phone contact: +254 724 477 942. Email: info@thenyeripoly.ac.ke.
+            `;
+
+            const apiKey = ""; // Canvas framework API key placeholder
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) return text;
+            throw new Error("Invalid model response structure.");
+        }
+    </script>
+</body>
+</html>
